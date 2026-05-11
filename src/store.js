@@ -1,7 +1,10 @@
+// import { configureStore } from "@reduxjs/toolkit";
 import { configureStore } from "@reduxjs/toolkit";
-import studentSlice from "./StudentSlice"
+import studentReducer from "./StudentSlice"
 const store = configureStore({
-    reducers: {
-        students: studentSlice.reducer
+    reducer: {
+        students: studentReducer
     }
 })
+
+export default store;

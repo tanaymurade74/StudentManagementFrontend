@@ -1,41 +1,72 @@
-
-
+import { useState } from "react"
+import { postStudents } from "./StudentSlice"
+import { useDispatch } from "react-redux"
+import { useLocation, useNavigate } from "react-router-dom"
+import { updateStudentAsync } from "./StudentSlice"
 const StudentForm = () => {
-    const [name, setName] = useState("")
-    const [age, setAge] = useState()
-    const [grade, setGrade] = useState("")
-    const [gender, setGender] = useState("")
-    const [attendance, setAttendance] = useState("")
-    const [marks, setMarks] = useState()
+    const location = useLocation();
+    const navigate = useNavigate();
+    const studentToEdit = location.state;
 
+    const [name, setName] = useState(studentToEdit?.name || null);
+    const [age, setAge] = useState(studentToEdit?.age || null);
+    const [grade, setGrade] = useState(studentToEdit?.grade || null);
+    const [gender, setGender] = useState(studentToEdit?.gender || null);
+    const [attendance, setAttendance] = useState(studentToEdit?.attendance || null);
+    const [marks, setMarks] = useState(studentToEdit?.marks || null);
 
-    return <div>
-        <form>
-        <label>Name: </label>
-        <input type = "text" required onChange = {(e) => setName(e.target.value)}/><br/><br/>
+    const dispatch = useDispatch();
 
-        <label>Age: </label>
-        <input type = "number" required onChange = {(e) => setAge(Number(e.target.value))}/><br/><br/>
+    const handleAdd = async (e) => {
+        e.preventDefault();
+        const studentData = { name, age: Number(age), grade, gender };
 
-        <label>Grade: </label>
-        <input type = "text" required onChange = {(e) => setGrade(e.target.value)}/><br/><br/>
+        if (studentToEdit) {
+            console.log("marks",studentData.marks)
+            {attendance !== undefined ? studentData.attendance = Number(attendance) : ""}
+            
+            {marks !== undefined ? studentData.marks = Number(marks) : ""}
+             await dispatch(updateStudentAsync({ id: studentToEdit._id, ...studentData })).unwrap();
+             navigate(`/studentDetails/${studentToEdit._id}`)
+        } else {
+            await dispatch(postStudents(studentData)).unwrap();
+            navigate("/");
+        }
 
-        <label id = "gender" onChange = {(e) => setGender(e.target.value)}>Gender: </label>
-        <input type = "radio" name = "gender" value = "Male"  required />Male
-        <input type ="radio" name = "gender" value = "Female" required/> Female
-
-        <label>Attendance: </label>
-        <input type = "text" required onChange = {(e) => setAttendance(e.target.value)}/><br/><br/>
-
-        <label>Marks: </label>
-        <input type = "number" required onChange = {(e) => setMarks(e.target.value)}/><br/><br/>
         
-        <button onClick = {() =>  handleAdd()}>Add</button>
-        </form>
+    };
 
+    return (
+        <div className="container mt-2">
+            <h2>{studentToEdit ? "Edit Student" : "Add Student"}</h2>
+            <form className="form-control">
+                <label>Name: </label><br/>
+                <input className="form-control" type="text" required value={name} onChange={(e) => setName(e.target.value)} /><br/><br/>
 
-    </div>
+                <label>Age: </label><br/>
+                <input className="form-control" type="number" required value={age} onChange={(e) => setAge(e.target.value)} /><br/><br/>
 
+                <label>Grade: </label><br/>
+                <input className="form-control" type="text" required value={grade} onChange={(e) => setGrade(e.target.value)} /><br/><br/>
 
-    
-} 
+                <label>Gender: </label><br/>
+                <input type="radio" name="gender" value="Male" required checked={gender === "Male"} onChange={(e) => setGender(e.target.value)} /> Male<br/>
+                <input type="radio" name="gender" value="Female" required checked={gender === "Female"} onChange={(e) => setGender(e.target.value)} /> Female
+                <br/><br/>
+
+                {studentToEdit && (
+                    <>
+                        <label>Attendance: </label><br/>
+                        <input className="form-control" type="number" required value={attendance} onChange={(e) => setAttendance(e.target.value)} /><br/><br/>
+
+                        <label>Marks: </label><br/>
+                        <input className="form-control" type="number" required value={marks} onChange={(e) => setMarks(e.target.value)} /><br/><br/>
+                    </>
+                )}
+
+                <button onClick={handleAdd}>{studentToEdit ? "Update" : "Add"}</button>
+            </form>
+        </div>
+    );
+};
+export default StudentForm;
