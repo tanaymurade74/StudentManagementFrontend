@@ -2,7 +2,6 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios, { create } from "axios";
 
 export const fetchStudents = createAsyncThunk("fetchStudents", async () => {
-  // console.log("Calling get")
   // console.log(`URL: ${import.meta.env.VITE_API_URL}`)
   const response = await axios.get(`${import.meta.env.VITE_API_URL}/students`);
   // console.log("Response", response);
@@ -103,7 +102,7 @@ const studentSlice = createSlice({
 
     builder.addCase(deleteStudent.fulfilled, (state, action) => {
       state.students = state.students.filter(
-        (stud) => stud._id != action.payload,
+        (stud) => stud._id != action.payload.data._id,
       );
     });
 

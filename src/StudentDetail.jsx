@@ -16,7 +16,7 @@ const StudentDetail = () => {
     const desiredStudent = students.find(stud => stud._id === id);
 
     if (!desiredStudent) return <p>Loading...</p>;
-    console.log("check",desiredStudent.marks)
+    // console.log("check",desiredStudent.marks)
 
     return (
         <div className="container">
