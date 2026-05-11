@@ -24,6 +24,7 @@ const StudentDetail = () => {
             <p>Name: {desiredStudent.name}</p>
             <p>Age: {desiredStudent.age}</p>
             <p>Grade: {desiredStudent.grade}</p>
+            <p>Gender: {desiredStudent.gender}</p>
             {( desiredStudent.attendance != "" && desiredStudent.attendance !== undefined)&& <p>Attendance: {desiredStudent.attendance}</p>}
             {( desiredStudent.marks != "" && desiredStudent.marks !== undefined)&& <p>Marks: {desiredStudent.marks}</p>}
       
